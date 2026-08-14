@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>AUREVIA – Advanced Student Learning Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+<link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="progress-top" id="scrollProgress"></div>
+    <div class="toast" id="toast"></div>
+
+    <!-- LOGIN -->
+    <section id="login-screen">
+        <div class="login-card">
+          <div class="eyebrow">AUREVIA Advanced Student Portal</div>
+          <h1>Sign in</h1>
+          <p class="sub">
+            A focused learning dashboard for Physics & Chemistry with chapters,
+            videos, notes, tests, progress tracking and study tools.
+          </p>
+          <div class="field">
+            <label for="username">Student ID</label
+            ><input
+              id="username"
+              inputmode="numeric"
+              placeholder="Enter your Student ID"
+              autocomplete="username"
+            />
+          </div>
+          <div class="field">
+            <label for="password">Password</label
+            ><input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+          </div>
+          <button class="login-btn" id="login-btn">Enter Portal</button>
+          <div class="error-msg" id="error-msg"></div>
+          <div class="login-hint">
+            Demo credentials: Student ID <b>010</b> · Password <b>101</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <div id="app-shell" class="hidden">
+      <header class="topnav">
+        <div class="container nav-inner">
+          <div class="brand" data-nav="home">
+            <span class="brand-dot"></span>AUREVIA
+          </div>
+          <nav class="navlinks">
+            <div class="dropdown" id="subjects-dropdown">
+              <button class="navlink" id="subjects-toggle">Subjects ▾</button>
+              <div class="dropdown-menu">
+                <div class="dropdown-item" data-course="physics">
+                  <span class="swatch" style="background: var(--blue)"></span
+                  >Physics
+                </div>
+                <div class="dropdown-item" data-course="chem">
+                  <span class="swatch" style="background: var(--green)"></span
+                  >Chemistry
+                </div>
+              </div>
+            </div>
+            <button class="navlink" data-nav="mcqs">MCQs & Test</button>
+            <button class="navlink" data-nav="notes">My Notes</button>
+            <button class="navlink" data-nav="about">Founder</button>
+          </nav>
+          <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" title="Toggle theme">
+              ☼
+            </button>
+            <button class="icon-btn" id="help-btn" title="Keyboard shortcuts">
+              ?
+            </button>
+            <button class="logout-btn" id="logout-btn">Log out</button>
+          </div>
+          <button class="mobile-menu icon-btn" id="mobile-menu">☰</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="container">
+          <!-- HOME -->
+          <section class="page" id="page-home">
+            <div class="hero-dashboard">
+              <div class="hero-card">
+                <div class="eyebrow">Welcome back · Student</div>
+                <h1>
+                  Study smarter.<br /><span style="color: var(--gold2)"
+                    >Build stronger.</span
+                  >
+                </h1>
+                <p>
+                  Everything you need for focused Physics and Chemistry study —
+                  organized chapters, videos, PDFs, practice tests, notes and
+                  personal progress in one clean dashboard.
+                </p>
+                <div class="hero-actions">
+                  <button
+                    class="primary-btn"
+                    style="width: auto"
+                    data-course="physics"
+                  >
+                    Start Physics
+                  </button>
+                  <button class="soft-btn" data-course="chem">
+                    Explore Chemistry
+                  </button>
+                  <button class="soft-btn" data-nav="mcqs">Take a Test</button>
+                </div>
+              </div>
+              <div class="stats-grid">
+                <div class="stat">
+                  <span>Physics chapters</span><b id="physics-count">0</b>
+                </div>
+                <div class="stat">
+                  <span>Chemistry chapters</span><b id="chem-count">0</b>
+                </div>
+                <div class="stat">
+                  <span>Completed</span><b id="completed-count">0</b>
+                </div>
+                <div class="stat">
+                  <span>Test best score</span><b id="best-score">0%</b>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-title">
+              <h3>Choose a subject</h3>
+              <span>Click a card to open chapters</span>
+            </div>
+            <div class="subject-grid">
+              <div class="subject-card physics" data-course="physics">
+                <div class="glyph">
+                  <svg width="25" height="25" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="10"
+                      ry="4"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="10"
+                      ry="4"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      transform="rotate(60 12 12)"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="10"
+                      ry="4"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      transform="rotate(120 12 12)"
+                    />
+                  </svg>
+                </div>
+                <h3>Physics</h3>
+                <p>
+                  Mechanics, motion, electricity, waves and the principles that
+                  explain how the physical world works.
+                </p>
+                <div class="subject-meta">
+                  <span class="tag" id="physics-ready">0 ready</span
+                  ><span class="tag">Videos</span
+                  ><span class="tag">PDF Notes</span>
+                </div>
+              </div>
+              <div class="subject-card chem" data-course="chem">
+                <div class="glyph">
+                  <svg width="25" height="25" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="9.5" cy="16" r="1" fill="currentColor" />
+                    <circle cx="13" cy="18" r="1.2" fill="currentColor" />
+                  </svg>
+                </div>
+                <h3>Chemistry</h3>
+                <p>
+                  Reactions, structures, bonding, periodic trends and the logic
+                  behind chemical change.
+                </p>
+                <div class="subject-meta">
+                  <span class="tag" id="chem-ready">0 ready</span
+                  ><span class="tag">Videos</span
+                  ><span class="tag">PDF Notes</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-title">
+              <h3>Quick tools</h3>
+              <span>Built for daily study</span>
+            </div>
+            <div class="quick-grid">
+              <div class="feature" data-nav="mcqs">
+                <div class="fi">🧠</div>
+                <b>Practice Test</b><small>Timed MCQs and instant score.</small>
+              </div>
+              <div class="feature" data-nav="notes">
+                <div class="fi">📝</div>
+                <b>My Notes</b
+                ><small>Save notes directly in your browser.</small>
+              </div>
+              <div class="feature" id="focus-btn">
+                <div class="fi">⏱</div>
+                <b>Focus Timer</b
+                ><small>Start a distraction-free study session.</small>
+              </div>
+              <div class="feature" id="top-btn">
+                <div class="fi">↟</div>
+                <b>Back to Top</b
+                ><small>Jump to the beginning instantly.</small>
+              </div>
+            </div>
+
+            <div class="section-title">
+              <h3>Your study analytics</h3>
+              <span>Saved automatically on this device</span>
+            </div>
+            <div class="hero-dashboard">
+              <div class="panel streak-card">
+                <div class="streak-flame">🔥</div>
+                <div>
+                  <div class="eyebrow">Study streak</div>
+                  <div style="font-size: 25px; font-weight: 900; margin: 4px 0">
+                    <span id="streak-count">0</span> day streak
+                  </div>
+                  <div style="color: var(--muted); font-size: 11px">
+                    Open the portal and complete a study action each day to
+                    build your streak.
+                  </div>
+                  <div class="study-calendar" id="study-calendar"></div>
+                </div>
+              </div>
+              <div
+                class="panel"
+                style="
+                  display: grid;
+                  grid-template-columns: 90px 1fr;
+                  gap: 18px;
+                  align-items: center;
+                "
+              >
+                <div class="progress-ring">
+                  <svg width="80" height="80" viewBox="0 0 80 80">
+                    <circle class="track" cx="40" cy="40" r="34"></circle>
+                    <circle
+                      class="value"
+                      id="overall-ring"
+                      cx="40"
+                      cy="40"
+                      r="34"
+                    ></circle>
+                  </svg>
+                  <span id="overall-percent">0%</span>
+                </div>
+                <div>
+                  <div class="eyebrow">Overall progress</div>
+                  <h3 style="font: 700 24px var(--serif); margin: 4px 0">
+                    Keep going
+                  </h3>
+                  <p
+                    style="
+                      color: var(--muted);
+                      font-size: 11px;
+                      line-height: 1.55;
+                      margin: 0;
+                    "
+                  >
+                    Complete chapters and practice tests to increase your
+                    learning score.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-title">
+              <h3>Achievements</h3>
+              <span>Unlock badges as you study</span>
+            </div>
+            <div class="achievement-grid" id="achievement-grid"></div>
+          </section>
+
+          <!-- COURSE -->
+          <section class="page hidden" id="page-course">
+            <button
+              class="soft-btn"
+              id="course-back"
+              style="margin-bottom: 18px"
+            >
+              ← Back to Subjects
+            </button>
+            <div class="page-head">
+              <div class="eyebrow" id="course-eyebrow">Subject</div>
+              <h2 id="course-title">—</h2>
+              <p id="course-sub">—</p>
+            </div>
+            <div class="course-tools">
+              <div class="searchbox">
+                <input id="chapter-search" placeholder="Search chapters..." />
+              </div>
+              <button class="soft-btn" id="mark-all-btn">
+                Mark available as complete
+              </button>
+              <button class="soft-btn" id="course-reset">Reset progress</button>
+            </div>
+            <div class="chapter-list" id="chapter-list"></div>
+          </section>
+
+          <!-- TEST -->
+          <section class="page hidden" id="page-mcqs">
+            <div class="page-head">
+              <div class="eyebrow">Practice engine</div>
+              <h2>MCQs & Test</h2>
+              <p>
+                Answer questions, track your score and review your result
+                immediately.
+              </p>
+            </div>
+            <div class="test-layout">
+              <div class="panel">
+                <div class="test-top">
+                  <div>
+                    <b id="test-progress">Question 1 of 8</b>
+                    <div
+                      style="
+                        color: var(--muted);
+                        font-size: 11px;
+                        margin-top: 4px;
+                      "
+                    >
+                      Physics & Chemistry mixed practice
+                    </div>
+                  </div>
+                  <div class="timer" id="timer">05:00</div>
+                </div>
+                <div id="question-box"></div>
+                <div class="test-footer">
+                  <div class="question-dots" id="question-dots"></div>
+                  <button class="primary-btn" id="next-btn" style="width: auto">
+                    Next
+                  </button>
+                </div>
+              </div>
+              <aside class="panel test-side">
+                <h4>Your result</h4>
+                <div class="score-big" id="score-big">0%</div>
+                <div class="bar"><i id="score-bar"></i></div>
+                <div class="side-list">
+                  <div class="side-item">
+                    <span>Answered</span><b id="answered">0/8</b>
+                  </div>
+                  <div class="side-item">
+                    <span>Correct</span><b id="correct">0</b>
+                  </div>
+                  <div class="side-item">
+                    <span>Best score</span><b id="side-best">0%</b>
+                  </div>
+                </div>
+                <button
+                  class="soft-btn"
+                  id="restart-test"
+                  style="width: 100%; margin-top: 18px"
+                >
+                  Restart Test
+                </button>
+              </aside>
+            </div>
+          </section>
+
+          <!-- NOTES -->
+          <section class="page hidden" id="page-notes">
+            <div class="page-head">
+              <div class="eyebrow">Personal workspace</div>
+              <h2>My Notes</h2>
+              <p>
+                Write and save your own study notes. Notes are stored locally in
+                this browser.
+              </p>
+            </div>
+            <div class="notes-layout">
+              <div class="panel">
+                <div class="notes-head">
+                  <b>Notes</b
+                  ><button class="soft-btn" id="new-note">+ New</button>
+                </div>
+                <div class="note-list" id="note-list"></div>
+              </div>
+              <div class="panel">
+                <div class="notes-head">
+                  <input
+                    id="note-title"
+                    placeholder="Note title"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 0;
+                      border-bottom: 1px solid var(--line);
+                      padding: 8px;
+                      color: var(--text);
+                      outline: 0;
+                      font-weight: 800;
+                    "
+                  /><button class="soft-btn" id="delete-note">Delete</button>
+                </div>
+                <textarea
+                  class="note-editor"
+                  id="note-editor"
+                  placeholder="Start writing your notes..."
+                ></textarea>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: flex-end;
+                    margin-top: 10px;
+                  "
+                >
+                  <button
+                    class="primary-btn"
+                    id="save-note"
+                    style="width: auto"
+                  >
+                    Save Note
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ABOUT -->
+          <section class="page hidden" id="page-about">
+            <div class="page-head">
+              <div class="eyebrow">About</div>
+              <h2>The person behind AUREVIA</h2>
+              <p>A focused student-built learning platform.</p>
+            </div>
+            <div class="about-wrap">
+              <div class="panel about-card">
+                <div class="monogram">SM</div>
+                <h3>Suraj Mahara</h3>
+                <div class="role">Developer & Founder</div>
+                <p>Currently in Grade 11</p>
+                <a
+                  class="contact-btn"
+                  href="https://wa.me/9779826737843"
+                  target="_blank"
+                  rel="noopener"
+                  >Message on WhatsApp</a
+                >
+              </div>
+              <div class="panel about-body">
+                <h3>Why AUREVIA was created</h3>
+                <p>
+                AUREVIA is designed as a clean learning space where Physics and
+                  Chemistry students can focus on structured chapters, videos,
+                  notes and practice instead of searching through scattered
+                  material.
+                </p>
+                <p>
+                  This upgraded version adds a dashboard, progress tracking,
+                  practice engine, personal notes, theme controls, keyboard
+                  shortcuts, focus timer and a more responsive interface while
+                  keeping the original TSG idea and content structure.
+                </p>
+                <div class="feature-list">
+                  <div>
+                    <b>Organized learning</b>Chapters are grouped by subject.
+                  </div>
+                  <div><b>Practice mode</b>Instant MCQ feedback and score.</div>
+                  <div><b>Progress</b>Completion is remembered locally.</div>
+                  <div>
+                    <b>Personal notes</b>Write and save notes in-browser.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SETTINGS -->
+          <section class="page hidden" id="page-settings">
+            <div class="page-head">
+              <div class="eyebrow">Preferences</div>
+              <h2>Settings</h2>
+              <p>Customize the portal experience.</p>
+            </div>
+            <div class="settings-grid">
+              <div class="panel setting-card">
+                <h4>Dark / Light Theme</h4>
+                <p>
+                  Switch between the default dark learning interface and a light
+                  mode.
+                </p>
+                <button class="toggle" id="theme-toggle"></button>
+              </div>
+              <div class="panel setting-card">
+                <h4>Reset all local data</h4>
+                <p>
+                  Clear notes, completion progress and test statistics stored in
+                  this browser.
+                </p>
+                <button class="soft-btn" id="clear-data">
+                  Clear Local Data
+                </button>
+              </div>
+              <div class="panel setting-card">
+                <h4>Keyboard shortcuts</h4>
+                <p>Press <b>?</b> anywhere in the portal to view shortcuts.</p>
+                <button class="soft-btn" id="shortcut-open">
+                  View Shortcuts
+                </button>
+              </div>
+              <div class="panel setting-card">
+                <h4>Focus mode</h4>
+                <p>Start a 25-minute study timer from the dashboard.</p>
+                <button
+                  class="primary-btn"
+                  id="focus-settings"
+                  style="width: auto"
+                >
+                  Start Focus
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+      <footer>
+        AUREVIA — Advanced Student Learning Portal · Built by Suraj Mahara
+      </footer>
+    </div>
+
+    <!-- COMMAND PALETTE -->
+    <div class="command-palette hidden" id="command-palette">
+      <div class="command-card">
+        <input
+          class="command-input"
+          id="command-input"
+          placeholder="Search pages, subjects and actions..."
+        />
+        <div class="command-results" id="command-results"></div>
+      </div>
+    </div>
+
+    <!-- FOCUS OVERLAY -->
+    <div class="focus-overlay hidden" id="focus-overlay">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <span class="eyebrow">Focus session</span
+        ><button class="close" id="focus-close">×</button>
+      </div>
+      <div class="focus-time" id="focus-time">25:00</div>
+      <div style="color: var(--muted); font-size: 10px; margin-bottom: 10px">
+        Stay focused. Your session runs locally.
+      </div>
+      <button class="soft-btn" id="focus-stop" style="width: 100%">
+        Stop Session
+      </button>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="modal-title">Keyboard shortcuts</h3>
+          <button class="close" id="modal-close">×</button>
+        </div>
+        <div style="margin-top: 15px">
+          <div class="shortcut">
+            <span>Home dashboard</span><span class="kbd">H</span>
+          </div>
+          <div class="shortcut">
+            <span>Physics</span><span class="kbd">P</span>
+          </div>
+          <div class="shortcut">
+            <span>Chemistry</span><span class="kbd">C</span>
+          </div>
+          <div class="shortcut">
+            <span>MCQ test</span><span class="kbd">T</span>
+          </div>
+          <div class="shortcut">
+            <span>My notes</span><span class="kbd">N</span>
+          </div>
+          <div class="shortcut">
+            <span>Settings</span><span class="kbd">S</span>
+          </div>
+          <div class="shortcut">
+            <span>Command palette</span><span class="kbd">Ctrl + K</span>
+          </div>
+          <div class="shortcut">
+            <span>Show shortcuts</span><span class="kbd">?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ============================================================
+   TSG ADVANCED SINGLE-FILE VERSION
+   ------------------------------------------------------------
+   EDIT COURSE_DATA below to add your real chapters/videos/PDFs.
+   Supported video: local .mp4 or a normal video URL.
+   PDF: local file path such as assets/notes.pdf
+   ============================================================ */
+
+      const COURSE_DATA = {
+        physics: {
+          label: "Physics",
+          accentClass: "physics",
+          description:
+            "Mechanics, motion, electricity, waves and the principles that explain how the physical world works.",
+          chapters: [
+            {
+              title: "Dynamics",
+              video: "assets/dynamics-chapter1.mp4",
+              pdf: "assets/dynamics-blueprint.pdf",
+            },
+            { title: "Chapter 2", video: null, pdf: null },
+            { title: "Chapter 3", video: null, pdf: null },
+            { title: "Chapter 4", video: null, pdf: null },
+            { title: "Chapter 5", video: null, pdf: null },
+          ],
+        },
+        chem: {
+          label: "Chemistry",
+          accentClass: "chem",
+          description:
+            "Reactions, structures, bonding, periodic trends and the logic behind chemical change.",
+          chapters: [
+            { title: "Chapter 1", video: null, pdf: null },
+            { title: "Chapter 2", video: null, pdf: null },
+            { title: "Chapter 3", video: null, pdf: null },
+            { title: "Chapter 4", video: null, pdf: null },
+            { title: "Chapter 5", video: null, pdf: null },
+          ],
+        },
+      };
+
+      const QUESTIONS = [
+        {
+          q: "Which quantity has both magnitude and direction?",
+          o: ["Speed", "Distance", "Velocity", "Time"],
+          a: 2,
+        },
+        {
+          q: "The SI unit of force is:",
+          o: ["Joule", "Newton", "Watt", "Pascal"],
+          a: 1,
+        },
+        {
+          q: "Which particle has a negative charge?",
+          o: ["Proton", "Neutron", "Electron", "Nucleus"],
+          a: 2,
+        },
+        {
+          q: "The acceleration due to gravity near Earth's surface is approximately:",
+          o: ["9.8 m/s²", "98 m/s²", "0.98 m/s²", "4.9 m/s²"],
+          a: 0,
+        },
+        {
+          q: "A substance with pH less than 7 is generally:",
+          o: ["Neutral", "Acidic", "Basic", "Metallic"],
+          a: 1,
+        },
+        {
+          q: "The center of an atom contains:",
+          o: [
+            "Only electrons",
+            "Protons and neutrons",
+            "Only neutrons",
+            "Molecules",
+          ],
+          a: 1,
+        },
+        {
+          q: "Which law relates current, voltage and resistance?",
+          o: ["Newton's law", "Ohm's law", "Boyle's law", "Hooke's law"],
+          a: 1,
+        },
+        {
+          q: "A catalyst mainly changes the:",
+          o: [
+            "Equilibrium constant",
+            "Activation energy",
+            "Atomic number",
+            "Mass of products",
+          ],
+          a: 1,
+        },
+      ];
+
+      const VALID_USER = "010",
+        VALID_PASS = "101";
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => document.querySelectorAll(s);
+      const state = {
+        course: null,
+        completed: JSON.parse(localStorage.getItem("tsg_completed") || "{}"),
+        theme: localStorage.getItem("tsg_theme") || "dark",
+        notes: JSON.parse(localStorage.getItem("tsg_notes") || "[]"),
+        selectedNote: null,
+        best: Number(localStorage.getItem("tsg_best") || 0),
+        qIndex: 0,
+        answers: Array(QUESTIONS.length).fill(null),
+        testStarted: false,
+        time: 300,
+        timer: null,
+      };
+
+      function toast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(window.__toast);
+        window.__toast = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+      function saveCompleted() {
+        localStorage.setItem("tsg_completed", JSON.stringify(state.completed));
+      }
+      function keyFor(c, i) {
+        return c + "-" + i;
+      }
+      function totalChapters() {
+        return Object.values(COURSE_DATA).reduce(
+          (n, c) => n + c.chapters.length,
+          0,
+        );
+      }
+      function completedTotal() {
+        return Object.keys(state.completed).filter((k) => state.completed[k])
+          .length;
+      }
+      function availableCount(key) {
+        return COURSE_DATA[key].chapters.filter((x) => x.video || x.pdf).length;
+      }
+
+      function updateDashboard() {
+        $("#physics-count").textContent = COURSE_DATA.physics.chapters.length;
+        $("#chem-count").textContent = COURSE_DATA.chem.chapters.length;
+        $("#completed-count").textContent = completedTotal();
+        $("#best-score").textContent = state.best + "%";
+        $("#side-best").textContent = state.best + "%";
+        $("#physics-ready").textContent = availableCount("physics") + " ready";
+        $("#chem-ready").textContent = availableCount("chem") + " ready";
+      }
+
+      function applyTheme() {
+        document.body.classList.toggle("light", state.theme === "light");
+        $("#theme-btn").textContent = state.theme === "light" ? "☾" : "☼";
+        $("#theme-toggle").classList.toggle("on", state.theme === "light");
+      }
+      function toggleTheme() {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("tsg_theme", state.theme);
+        applyTheme();
+        toast(
+          state.theme === "light" ? "Light mode enabled" : "Dark mode enabled",
+        );
+      }
+
+      const loginScreen = $("#login-screen"),
+        app = $("#app-shell"),
+        loginCard = $(".login-card"),
+        errorMsg = $("#error-msg"),
+        speech = $("#robot-speech");
+      const speechLines = {
+        default: "Welcome. Enter your Student ID to begin.",
+        user: "Good. Now your password.",
+        pass: "Almost there.",
+        wrong: "That didn't match. Try again.",
+        success: "Verified. Opening your portal…",
+      };
+      function setSpeech(t) {
+        // The robot speech element is optional. The uploaded markup does not
+        // contain #robot-speech, so avoid a null-element runtime error.
+        if (!speech) return;
+
+        speech.style.opacity = 0;
+        setTimeout(() => {
+          if (!speech) return;
+          speech.textContent = t;
+          speech.style.opacity = 1;
+        }, 130);
+      }
+      $("#username").addEventListener("focus", () =>
+        setSpeech(speechLines.user),
+      );
+      $("#password").addEventListener("focus", () =>
+        setSpeech(speechLines.pass),
+      );
+
+      function attemptLogin() {
+        const u = $("#username").value.trim().replace(/\s+/g, ""),
+          p = $("#password").value;
+        if (u === VALID_USER && p === VALID_PASS) {
+          errorMsg.textContent = "";
+          setSpeech(speechLines.success);
+          sessionStorage.setItem("tsg_login", "1");
+          setTimeout(() => {
+            loginScreen.classList.add("hidden");
+            app.classList.remove("hidden");
+            showPage("home");
+          }, 450);
+        } else {
+          errorMsg.textContent = "Incorrect Student ID or password.";
+          setSpeech(speechLines.wrong);
+          loginCard.classList.remove("shake");
+          void loginCard.offsetWidth;
+          loginCard.classList.add("shake");
+        }
+      }
+      $("#login-btn").addEventListener("click", attemptLogin);
+      ["username", "password"].forEach((id) =>
+        $("#" + id).addEventListener("keydown", (e) => {
+          if (e.key === "Enter") attemptLogin();
+        }),
+      );
+
+      document.addEventListener("mousemove", (e) => {
+        const svg = $("#robot-svg");
+        // Robot graphics are optional; skip tracking when they are absent.
+        if (!svg) return;
+        const r = svg.getBoundingClientRect(),
+          dx = Math.max(
+            -1,
+            Math.min(1, (e.clientX - (r.left + r.width / 2)) / 300),
+          ),
+          dy = Math.max(
+            -1,
+            Math.min(1, (e.clientY - (r.top + r.height / 2)) / 300),
+          );
+        ["#robot-eye-l", "#robot-eye-r"].forEach((s) =>
+          $(s).setAttribute("transform", `translate(${dx * 3},${dy * 2})`),
+        );
+      });
+
+      const pages = {
+        home: $("#page-home"),
+        course: $("#page-course"),
+        mcqs: $("#page-mcqs"),
+        notes: $("#page-notes"),
+        about: $("#page-about"),
+        settings: $("#page-settings"),
+      };
+      function showPage(name) {
+        Object.values(pages).forEach((p) => p.classList.add("hidden"));
+        pages[name].classList.remove("hidden");
+        $$(".navlink[data-nav]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.nav === name),
+        );
+        if (name === "notes") renderNotes();
+        if (name === "mcqs" && !state.testStarted) startTest();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      $$("[data-nav]").forEach((el) =>
+        el.addEventListener("click", () => showPage(el.dataset.nav)),
+      );
+      $$("[data-course]").forEach((el) =>
+        el.addEventListener("click", () => openCourse(el.dataset.course)),
+      );
+      $(".brand").addEventListener("click", () => showPage("home"));
+
+      const dropdown = $("#subjects-dropdown");
+      $("#subjects-toggle").addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle("open");
+      });
+      document.addEventListener("click", () =>
+        dropdown.classList.remove("open"),
+      );
+
+      function openCourse(key) {
+        state.course = key;
+        const d = COURSE_DATA[key];
+        $("#course-eyebrow").textContent = d.label + " · Course";
+        $("#course-title").textContent = d.label;
+        $("#course-sub").textContent =
+          `${d.chapters.length} chapters · ${availableCount(key)} currently available · Progress is saved automatically.`;
+        $("#chapter-search").value = "";
+        renderChapters();
+        showPage("course");
+      }
+      function renderChapters() {
+        const key = state.course,
+          d = COURSE_DATA[key],
+          list = $("#chapter-list"),
+          query = $("#chapter-search").value.toLowerCase().trim();
+        list.className = "chapter-list " + d.accentClass;
+        list.innerHTML = "";
+        const rows = d.chapters
+          .map((ch, i) => ({ ch, i }))
+          .filter((x) => x.ch.title.toLowerCase().includes(query));
+        if (!rows.length) {
+          list.innerHTML =
+            '<div class="empty-state"><h3>No chapter found</h3><p>Try a different search term.</p></div>';
+          return;
+        }
+        rows.forEach(({ ch, i }) => {
+          const done = !!state.completed[keyFor(key, i)],
+            ready = !!(ch.video || ch.pdf);
+          const block = document.createElement("div");
+          block.className = "chapter-block";
+          const watch = ch.video
+            ? `<button class="pill ready watch-btn">▶ Watch</button>`
+            : "";
+          const pdf = ch.pdf
+            ? `<a class="pill ready" href="${ch.pdf}" target="_blank" rel="noopener">PDF</a>`
+            : "";
+          block.innerHTML = `
+      <div class="chapter-row">
+        <div class="chapter-left"><div class="chapter-num">${i + 1}</div><div class="chapter-info"><h4>${escapeHtml(ch.title)}</h4><small>${ch.video ? "Video available" : "No video"}${ch.pdf ? " · PDF available" : ""}</small></div></div>
+        <div class="chapter-actions">${watch}${pdf}<button class="pill ${done ? "done" : ""} complete-btn">${done ? "✓ Completed" : "Mark done"}</button><span class="pill">${ready ? "Ready" : "Pending"}</span></div>
+      </div>
+      <div class="video-panel hidden"></div>`;
+          list.appendChild(block);
+          const complete = block.querySelector(".complete-btn");
+          complete.addEventListener("click", () => {
+            state.completed[keyFor(key, i)] = !state.completed[keyFor(key, i)];
+            saveCompleted();
+            updateDashboard();
+            renderChapters();
+            toast(
+              state.completed[keyFor(key, i)]
+                ? "Chapter completed"
+                : "Completion removed",
+            );
+          });
+          if (ch.video) {
+            const wb = block.querySelector(".watch-btn"),
+              vp = block.querySelector(".video-panel");
+            wb.addEventListener("click", () => {
+              if (vp.classList.contains("hidden")) {
+                vp.innerHTML = `<video controls preload="metadata" src="${ch.video}"></video><div class="notes-bar"><span>Tip: mark the chapter complete after finishing the lesson.</span>${ch.pdf ? `<a href="${ch.pdf}" target="_blank" class="pill ready">Open PDF Notes</a>` : ""}</div>`;
+                vp.classList.remove("hidden");
+                wb.textContent = "▲ Hide";
+              } else {
+                vp.classList.add("hidden");
+                vp.innerHTML = "";
+                wb.textContent = "▶ Watch";
+              }
+            });
+          }
+        });
+      }
+      $("#chapter-search").addEventListener("input", renderChapters);
+      $("#course-back").addEventListener("click", () => showPage("home"));
+      $("#mark-all-btn").addEventListener("click", () => {
+        if (!state.course) return;
+        COURSE_DATA[state.course].chapters.forEach((c, i) => {
+          if (c.video || c.pdf) state.completed[keyFor(state.course, i)] = true;
+        });
+        saveCompleted();
+        updateDashboard();
+        renderChapters();
+        toast("Available chapters marked complete");
+      });
+      $("#course-reset").addEventListener("click", () => {
+        if (!state.course) return;
+        COURSE_DATA[state.course].chapters.forEach(
+          (c, i) => delete state.completed[keyFor(state.course, i)],
+        );
+        saveCompleted();
+        updateDashboard();
+        renderChapters();
+        toast("Course progress reset");
+      });
+
+      function escapeHtml(s) {
+        return s.replace(
+          /[&<>"']/g,
+          (m) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[m],
+        );
+      }
+
+      /* TEST ENGINE */
+      function startTest() {
+        clearInterval(state.timer);
+        state.qIndex = 0;
+        state.answers = Array(QUESTIONS.length).fill(null);
+        state.testStarted = true;
+        state.time = 300;
+        renderQuestion();
+        renderDots();
+        updateTestStats();
+        state.timer = setInterval(() => {
+          state.time--;
+          renderTimer();
+          if (state.time <= 0) {
+            clearInterval(state.timer);
+            finishTest();
+          }
+        }, 1000);
+        renderTimer();
+      }
+      function renderTimer() {
+        const m = String(Math.floor(state.time / 60)).padStart(2, "0"),
+          s = String(state.time % 60).padStart(2, "0");
+        $("#timer").textContent = m + ":" + s;
+      }
+      function renderQuestion() {
+        const q = QUESTIONS[state.qIndex],
+          selected = state.answers[state.qIndex];
+        $("#test-progress").textContent =
+          `Question ${state.qIndex + 1} of ${QUESTIONS.length}`;
+        $("#question-box").innerHTML =
+          `<div class="question">${state.qIndex + 1}. ${q.q}</div><div class="options">${q.o.map((x, i) => `<button class="option ${selected === i ? "selected" : ""}" data-opt="${i}">${String.fromCharCode(65 + i)}. ${x}</button>`).join("")}</div>`;
+        $$(".option").forEach((b) =>
+          b.addEventListener("click", () => {
+            state.answers[state.qIndex] = Number(b.dataset.opt);
+            renderQuestion();
+            renderDots();
+            updateTestStats();
+          }),
+        );
+        $("#next-btn").textContent =
+          state.qIndex === QUESTIONS.length - 1 ? "Finish Test" : "Next";
+      }
+      function renderDots() {
+        const d = $("#question-dots");
+        d.innerHTML = QUESTIONS.map(
+          (_, i) =>
+            `<span class="qdot ${i === state.qIndex ? "active" : ""} ${state.answers[i] !== null ? "done" : ""}"></span>`,
+        ).join("");
+      }
+      function scoreNow() {
+        return state.answers.reduce(
+          (n, a, i) => n + (a === QUESTIONS[i].a ? 1 : 0),
+          0,
+        );
+      }
+      function updateTestStats() {
+        const answered = state.answers.filter((x) => x !== null).length,
+          correct = scoreNow(),
+          pct = Math.round((correct / QUESTIONS.length) * 100);
+        $("#answered").textContent = `${answered}/${QUESTIONS.length}`;
+        $("#correct").textContent = correct;
+        $("#score-big").textContent = pct + "%";
+        $("#score-bar").style.width = pct + "%";
+      }
+      function finishTest() {
+        clearInterval(state.timer);
+        const pct = Math.round((scoreNow() / QUESTIONS.length) * 100);
+        state.best = Math.max(state.best, pct);
+        localStorage.setItem("tsg_best", state.best);
+        updateDashboard();
+        updateTestStats();
+        $("#question-box").innerHTML =
+          `<div style="text-align:center;padding:30px 10px"><div class="eyebrow">Test complete</div><div style="font:700 48px var(--serif);margin:8px">${pct}%</div><p style="color:var(--muted)">You answered ${scoreNow()} of ${QUESTIONS.length} correctly.</p><button class="primary-btn" id="review-btn" style="width:auto">Review Answers</button></div>`;
+        $("#next-btn").textContent = "Restart";
+        $("#review-btn").addEventListener("click", reviewAnswers);
+        toast("Test completed");
+      }
+      function reviewAnswers() {
+        $("#question-box").innerHTML = QUESTIONS.map(
+          (q, i) =>
+            `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><b>${i + 1}. ${q.q}</b><div style="color:${state.answers[i] === q.a ? "var(--green)" : "var(--red)"};font-size:12px;margin-top:6px">Your answer: ${state.answers[i] === null ? "Not answered" : q.o[state.answers[i]]} · Correct: ${q.o[q.a]}</div></div>`,
+        ).join("");
+      }
+      $("#next-btn").addEventListener("click", () => {
+        if (!state.testStarted) {
+          startTest();
+          return;
+        }
+        if (state.qIndex < QUESTIONS.length - 1) {
+          state.qIndex++;
+          renderQuestion();
+          renderDots();
+        } else finishTest();
+      });
+      $("#restart-test").addEventListener("click", startTest);
+
+      /* NOTES */
+      function renderNotes() {
+        const list = $("#note-list");
+        list.innerHTML = "";
+        if (!state.notes.length) {
+          list.innerHTML =
+            '<div style="color:var(--muted);font-size:12px;padding:12px">No notes yet. Create your first note.</div>';
+          $("#note-title").value = "";
+          $("#note-editor").value = "";
+          state.selectedNote = null;
+          return;
+        }
+        state.notes.forEach((n, i) => {
+          const el = document.createElement("div");
+          el.className =
+            "note-item " + (state.selectedNote === i ? "active" : "");
+          el.textContent = n.title || "Untitled note";
+          el.addEventListener("click", () => selectNote(i));
+          list.appendChild(el);
+        });
+        if (state.selectedNote === null) selectNote(0);
+      }
+      function selectNote(i) {
+        state.selectedNote = i;
+        const n = state.notes[i];
+        $("#note-title").value = n.title;
+        $("#note-editor").value = n.body;
+        renderNotesListOnly();
+      }
+      function renderNotesListOnly() {
+        $$("#note-list .note-item").forEach((e, i) =>
+          e.classList.toggle("active", i === state.selectedNote),
+        );
+      }
+      $("#new-note").addEventListener("click", () => {
+        state.notes.push({ title: "New Note", body: "" });
+        state.selectedNote = state.notes.length - 1;
+        localStorage.setItem("tsg_notes", JSON.stringify(state.notes));
+        renderNotes();
+        toast("New note created");
+      });
+      $("#save-note").addEventListener("click", () => {
+        if (state.selectedNote === null) return;
+        state.notes[state.selectedNote] = {
+          title: $("#note-title").value.trim() || "Untitled note",
+          body: $("#note-editor").value,
+        };
+        localStorage.setItem("tsg_notes", JSON.stringify(state.notes));
+        renderNotes();
+        toast("Note saved");
+      });
+      $("#delete-note").addEventListener("click", () => {
+        if (state.selectedNote === null) return;
+        state.notes.splice(state.selectedNote, 1);
+        state.selectedNote = null;
+        localStorage.setItem("tsg_notes", JSON.stringify(state.notes));
+        renderNotes();
+        toast("Note deleted");
+      });
+
+      /* FOCUS TIMER */
+      let focusTimer = null,
+        focusSeconds = 0;
+      function startFocus() {
+        if (focusTimer) {
+          clearInterval(focusTimer);
+          focusTimer = null;
+          toast("Focus timer stopped");
+          return;
+        }
+        focusSeconds = 25 * 60;
+        toast("25-minute focus session started");
+        focusTimer = setInterval(() => {
+          focusSeconds--;
+          if (focusSeconds <= 0) {
+            clearInterval(focusTimer);
+            focusTimer = null;
+            toast("Focus session complete 🎉");
+          }
+        }, 1000);
+      }
+      $("#focus-btn").addEventListener("click", startFocus);
+      $("#focus-settings").addEventListener("click", startFocus);
+
+      /* SETTINGS + UI */
+      $("#theme-btn").addEventListener("click", toggleTheme);
+      $("#theme-toggle").addEventListener("click", toggleTheme);
+      $("#help-btn").addEventListener("click", () =>
+        $("#modal").classList.remove("hidden"),
+      );
+      $("#shortcut-open").addEventListener("click", () =>
+        $("#modal").classList.remove("hidden"),
+      );
+      $("#modal-close").addEventListener("click", () =>
+        $("#modal").classList.add("hidden"),
+      );
+      $("#modal").addEventListener("click", (e) => {
+        if (e.target.id === "modal") $("#modal").classList.add("hidden");
+      });
+      $("#mobile-menu").addEventListener("click", () => showPage("settings"));
+      $("#top-btn").addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" }),
+      );
+      $("#clear-data").addEventListener("click", () => {
+        localStorage.removeItem("tsg_completed");
+        localStorage.removeItem("tsg_notes");
+        localStorage.removeItem("tsg_best");
+        localStorage.removeItem("tsg_bookmarks");
+        localStorage.removeItem("tsg_study_days");
+        state.completed = {};
+        state.notes = [];
+        state.best = 0;
+        state.selectedNote = null;
+        Object.keys(bookmarks).forEach((k) => delete bookmarks[k]);
+        Object.keys(studyDays).forEach((k) => delete studyDays[k]);
+        updateDashboard();
+        renderNotes();
+        renderAnalytics();
+        toast("All local study data cleared");
+      });
+      $("#logout-btn").addEventListener("click", () => {
+        sessionStorage.removeItem("tsg_login");
+        app.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+        $("#username").value = "";
+        $("#password").value = "";
+        errorMsg.textContent = "";
+        setSpeech(speechLines.default);
+      });
+
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement,
+          percent = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+        $("#scrollProgress").style.width =
+          Math.max(0, Math.min(100, percent)) + "%";
+      });
+      document.addEventListener("keydown", (e) => {
+        if (app.classList.contains("hidden")) return;
+        if (e.key === "?" && !e.ctrlKey) {
+          $("#modal").classList.remove("hidden");
+          return;
+        }
+        if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName))
+          return;
+        const k = e.key.toLowerCase();
+        if (k === "h") showPage("home");
+        else if (k === "p") openCourse("physics");
+        else if (k === "c") openCourse("chem");
+        else if (k === "t") showPage("mcqs");
+        else if (k === "n") showPage("notes");
+        else if (k === "s") showPage("settings");
+      });
+
+      /* ================= PREMIUM FEATURE ENGINE ================= */
+      const bookmarks = JSON.parse(
+        localStorage.getItem("tsg_bookmarks") || "{}",
+      );
+      const studyDays = JSON.parse(
+        localStorage.getItem("tsg_study_days") || "{}",
+      );
+
+      function todayKey() {
+        const d = new Date();
+        return (
+          d.getFullYear() +
+          "-" +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          "-" +
+          String(d.getDate()).padStart(2, "0")
+        );
+      }
+      function markStudy() {
+        studyDays[todayKey()] = true;
+        localStorage.setItem("tsg_study_days", JSON.stringify(studyDays));
+        renderAnalytics();
+      }
+      function getStreak() {
+        let streak = 0,
+          d = new Date();
+        while (true) {
+          const k =
+            d.getFullYear() +
+            "-" +
+            String(d.getMonth() + 1).padStart(2, "0") +
+            "-" +
+            String(d.getDate()).padStart(2, "0");
+          if (!studyDays[k]) break;
+          streak++;
+          d.setDate(d.getDate() - 1);
+        }
+        return streak;
+      }
+      function renderAnalytics() {
+        const total = totalChapters(),
+          done = completedTotal(),
+          pct = total ? Math.round((done / total) * 100) : 0;
+        $("#streak-count").textContent = getStreak();
+        $("#overall-percent").textContent = pct + "%";
+        $("#overall-ring").style.strokeDashoffset = 213 - (213 * pct) / 100;
+        const cal = $("#study-calendar");
+        if (cal) {
+          cal.innerHTML = "";
+          for (let i = 6; i >= 0; i--) {
+            const d = new Date();
+            d.setDate(d.getDate() - i);
+            const k =
+              d.getFullYear() +
+              "-" +
+              String(d.getMonth() + 1).padStart(2, "0") +
+              "-" +
+              String(d.getDate()).padStart(2, "0");
+            const x = document.createElement("span");
+            x.className =
+              "study-day " +
+              (studyDays[k] ? "done " : "") +
+              (i === 0 ? "today" : "");
+            x.title = k;
+            cal.appendChild(x);
+          }
+        }
+        const badges = [
+          ["⚡", "First Step", "Complete your first chapter", done >= 1],
+          ["📚", "Scholar", "Complete 3 chapters", done >= 3],
+          ["🏆", "Course Crusher", "Complete 5 chapters", done >= 5],
+          ["🧠", "Test Taker", "Finish a practice test", state.best > 0],
+          ["🎯", "Sharp Mind", "Score 75% or higher", state.best >= 75],
+          ["🔥", "On Fire", "Build a 3-day streak", getStreak() >= 3],
+        ];
+        const grid = $("#achievement-grid");
+        if (grid)
+          grid.innerHTML = badges
+            .map(
+              (b) =>
+                `<div class="badge ${b[3] ? "unlocked" : ""}"><div class="badge-icon">${b[0]}</div><b>${b[1]}</b><small>${b[2]}</small></div>`,
+            )
+            .join("");
+      }
+      function markBookmark(key, i) {
+        const k = keyFor(key, i);
+        bookmarks[k] = !bookmarks[k];
+        if (!bookmarks[k]) delete bookmarks[k];
+        localStorage.setItem("tsg_bookmarks", JSON.stringify(bookmarks));
+        renderChapters();
+        toast(bookmarks[k] ? "Chapter bookmarked" : "Bookmark removed");
+      }
+
+      /* replace chapter renderer with bookmark button added */
+      const _renderChaptersOriginal = renderChapters;
+      renderChapters = function () {
+        _renderChaptersOriginal();
+        if (!state.course) return;
+        const key = state.course;
+        $$("#chapter-list .chapter-block").forEach((block, i) => {
+          const btn = document.createElement("button");
+          btn.className = "pill bookmark-btn";
+          btn.title = bookmarks[keyFor(key, i)]
+            ? "Remove bookmark"
+            : "Bookmark chapter";
+          btn.textContent = bookmarks[keyFor(key, i)] ? "★" : "☆";
+          btn.addEventListener("click", () => markBookmark(key, i));
+          const actions = block.querySelector(".chapter-actions");
+          if (actions) actions.prepend(btn);
+          if (bookmarks[keyFor(key, i)]) block.classList.add("bookmarked");
+        });
+      };
+
+      const commandItems = [
+        ["Dashboard", "Open dashboard", () => showPage("home")],
+        ["Physics", "Open Physics chapters", () => openCourse("physics")],
+        ["Chemistry", "Open Chemistry chapters", () => openCourse("chem")],
+        ["MCQ Test", "Start practice test", () => showPage("mcqs")],
+        ["My Notes", "Open personal notes", () => showPage("notes")],
+        ["Settings", "Open settings", () => showPage("settings")],
+        ["Focus Timer", "Start 25-minute focus session", () => startFocus()],
+        ["Toggle Theme", "Switch dark/light mode", () => toggleTheme()],
+      ];
+      function openCommand() {
+        if (app.classList.contains("hidden")) return;
+        $("#command-palette").classList.remove("hidden");
+        $("#command-input").value = "";
+        renderCommands("");
+        setTimeout(() => $("#command-input").focus(), 30);
+      }
+      function closeCommand() {
+        $("#command-palette").classList.add("hidden");
+      }
+      function renderCommands(q) {
+        const box = $("#command-results"),
+          term = q.toLowerCase();
+        box.innerHTML = commandItems
+          .filter((x) => (x[0] + " " + x[1]).toLowerCase().includes(term))
+          .map(
+            (x, i) =>
+              `<div class="command-item" data-cmd="${i}"><span><b>${x[0]}</b><br><small style="color:var(--muted)">${x[1]}</small></span><span class="command-key">ENTER</span></div>`,
+          )
+          .join("");
+        $$("#command-results .command-item").forEach((el) =>
+          el.addEventListener("click", () => {
+            commandItems[Number(el.dataset.cmd)][2]();
+            closeCommand();
+          }),
+        );
+      }
+      $("#command-input").addEventListener("input", (e) =>
+        renderCommands(e.target.value),
+      );
+      $("#command-palette").addEventListener("click", (e) => {
+        if (e.target.id === "command-palette") closeCommand();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "k" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          openCommand();
+        }
+        if (e.key === "Escape") {
+          closeCommand();
+          $("#modal").classList.add("hidden");
+        }
+      });
+
+      /* enhanced focus timer */
+      const _startFocusOriginal = startFocus;
+      startFocus = function () {
+        if (focusTimer) {
+          clearInterval(focusTimer);
+          focusTimer = null;
+          $("#focus-overlay").classList.add("hidden");
+          toast("Focus timer stopped");
+          return;
+        }
+        focusSeconds = 25 * 60;
+        $("#focus-overlay").classList.remove("hidden");
+        const draw = () => {
+          const m = String(Math.floor(focusSeconds / 60)).padStart(2, "0"),
+            s = String(focusSeconds % 60).padStart(2, "0");
+          $("#focus-time").textContent = m + ":" + s;
+        };
+        draw();
+        toast("25-minute focus session started");
+        focusTimer = setInterval(() => {
+          focusSeconds--;
+          draw();
+          if (focusSeconds <= 0) {
+            clearInterval(focusTimer);
+            focusTimer = null;
+            toast("Focus session complete 🎉");
+          }
+        }, 1000);
+      };
+      $("#focus-close").addEventListener("click", () => {
+        if (focusTimer) {
+          clearInterval(focusTimer);
+          focusTimer = null;
+        }
+        $("#focus-overlay").classList.add("hidden");
+      });
+      $("#focus-stop").addEventListener("click", () => startFocus());
+
+      /* hook study activity into existing actions */
+      const _saveCompletedOriginal = saveCompleted;
+      saveCompleted = function () {
+        _saveCompletedOriginal();
+        markStudy();
+      };
+      const _finishTestOriginal = finishTest;
+      finishTest = function () {
+        _finishTestOriginal();
+        markStudy();
+        renderAnalytics();
+      };
+      const _renderNotesOriginal = renderNotes;
+      renderNotes = function () {
+        _renderNotesOriginal();
+        renderAnalytics();
+      };
+
+      const _updateDashboardOriginal = updateDashboard;
+      updateDashboard = function () {
+        _updateDashboardOriginal();
+        renderAnalytics();
+      };
+
+      renderAnalytics();
+
+      /* INITIAL */
+      applyTheme();
+      updateDashboard();
+      if (sessionStorage.getItem("tsg_login") === "1") {
+        loginScreen.classList.add("hidden");
+        app.classList.remove("hidden");
+      }
+    </script>
+  
+<style id="aurevia-text-color-system">
+/* =========================================================
+   AUREVIA — FULL TEXT COLOR MANAGEMENT
+   Edit ONLY these variables to control every text category.
+========================================================= */
+:root{
+ --c-heading:#111111;
+ --c-body:#202020;
+ --c-nav:#111111;
+ --c-label:#2b2b2b;
+ --c-muted:#555555;
+ --c-placeholder:#777777;
+ --c-button:#111111;
+ --c-link:#111111;
+ --c-accent:#9a6f12;
+ --c-gold:#9a6f12;
+ --c-success:#246b3d;
+ --c-danger:#a7352e;
+ --c-info:#245b82;
+ --c-on-gold:#ffffff;
+}
+
+/* ALL HEADINGS */
+h1,h2,h3,h4,h5,h6,
+.hero-card h1,.hero-card h2,.section-title h3,
+.subject-card h3,#course-title,
+#page-about h2,#page-about h3,#page-settings h2,#page-settings h3,
+#page-notes h2,#page-notes h3,#page-mcqs h2,#page-mcqs h3,
+.panel h3,.panel h4,.note-card h4,.notes-card h4,
+.modal h3,.modal h4{color:var(--c-heading)!important}
+
+/* BODY TEXT */
+p,.hero-card p,.subject-card p,.panel p,
+.about-body p,.next-app p,.note-card p,.notes-card p,
+.feature small{color:var(--c-body)!important}
+
+/* NAVIGATION */
+.brand,.navlink,.navlink.active,.navlink:hover,header a{color:var(--c-nav)!important}
+
+/* LABELS / SMALL TEXT */
+label,.eyebrow,.section-title span,.stat span,
+.about-card .grade{color:var(--c-label)!important}
+small,.muted,#course-sub,.chapter-row p,.command-key{color:var(--c-muted)!important}
+
+/* INPUT / FORM */
+input,textarea,select,option{color:var(--c-body)!important}
+input::placeholder,textarea::placeholder{color:var(--c-placeholder)!important}
+
+/* BUTTONS */
+button,button *, .soft-btn,.soft-btn *{color:var(--c-button)!important}
+.primary-btn,.primary-btn *{color:var(--c-on-gold)!important}
+
+/* LINKS */
+a,a *{color:var(--c-link)!important}
+a:hover{color:var(--c-accent)!important}
+
+/* ACCENT TEXT */
+.brand,.eyebrow,.about-card .role,.about-body h4,.stat b,
+.focus-time{color:var(--c-accent)!important}
+
+/* SUBJECT ACCENTS */
+.physics .glyph{color:var(--c-info)!important}
+.chem .glyph{color:var(--c-success)!important}
+
+/* CHAPTERS */
+.chapter-row h4,.chapter-row b{color:var(--c-heading)!important}
+.chapter-row p{color:var(--c-muted)!important}
+
+/* MCQ */
+.question-title,.quiz-question,.mcq-question{color:var(--c-heading)!important}
+.option,.quiz-option,.mcq-option{color:var(--c-body)!important}
+.option:hover,.quiz-option:hover,.mcq-option:hover{color:var(--c-accent)!important}
+
+/* NOTES */
+.note-card h4,.notes-card h4{color:var(--c-heading)!important}
+.note-card p,.notes-card p{color:var(--c-body)!important}
+
+/* MODALS / COMMAND PALETTE */
+.modal,.modal-card,.command-card,.focus-overlay{color:var(--c-heading)!important}
+.modal p,.command-item{color:var(--c-body)!important}
+.command-item:hover,.command-item.active{color:var(--c-accent)!important}
+
+/* ACHIEVEMENTS / PROGRESS */
+.badge b,.progress-ring span{color:var(--c-heading)!important}
+.badge small{color:var(--c-muted)!important}
+.badge-icon,.streak-flame{color:var(--c-accent)!important}
+
+/* STATUS */
+.success,.completed,.correct{color:var(--c-success)!important}
+.error,.wrong,.danger{color:var(--c-danger)!important}
+.info{color:var(--c-info)!important}
+
+/* FOOTER */
+footer,footer *,.foot{color:var(--c-muted)!important}
+
+::selection{background:#d4a83f;color:#000!important}
+</style>
+</body>
+</html>
